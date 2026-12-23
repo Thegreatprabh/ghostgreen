@@ -1,0 +1,26 @@
+name: Incorrect verdict or runner problem
+description: Report a reproducible result using a small synthetic fixture
+body:
+  - type: markdown
+    attributes:
+      value: Please omit secrets, private code and sensitive logs. Read SECURITY.md for security reports.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Environment
+      description: GhostGreen, Python, Git, OS and Node versions as applicable
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal example and command
+      description: Include both versions and the smallest test that demonstrates the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and observed verdicts
+    validations:
+      required: true

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.egg-info/
+dist/
+build/
+.coverage
+.pytest_cache/
+node_modules/
+.DS_Store
+ghostgreen-report.*

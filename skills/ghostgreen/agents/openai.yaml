@@ -1,0 +1,4 @@
+interface:
+  display_name: "GhostGreen"
+  short_description: "Check whether tests catch a reverted bug fix"
+  default_prompt: "Use $ghostgreen to test my fix against a rollback and write a verified regression test for any gap."

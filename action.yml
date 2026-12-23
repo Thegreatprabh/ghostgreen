@@ -1,0 +1,46 @@
+name: GhostGreen
+description: Check whether your selected tests detect a source rollback
+author: Thegreatprabh
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  base:
+    description: Commit before the fix
+    required: true
+  head:
+    description: Commit containing the fix and tests
+    default: HEAD
+  sources:
+    description: Source files to roll back, one path per line
+    required: true
+  tests:
+    description: Test files to run, one path per line
+    required: true
+  extra-tests:
+    description: Additional regression test files, one path per line
+    default: ''
+  include:
+    description: Other files needed in both snapshots, one path per line
+    default: ''
+  scope:
+    description: all, file, or block
+    default: all
+outputs:
+  verdict:
+    description: detected, still-green, or inconclusive
+    value: ${{ steps.replay.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    - id: replay
+      shell: bash
+      env:
+        GG_BASE: ${{ inputs.base }}
+        GG_HEAD: ${{ inputs.head }}
+        GG_SOURCES: ${{ inputs.sources }}
+        GG_TESTS: ${{ inputs.tests }}
+        GG_EXTRA: ${{ inputs.extra-tests }}
+        GG_INCLUDE: ${{ inputs.include }}
+        GG_SCOPE: ${{ inputs.scope }}
+      run: python "$GITHUB_ACTION_PATH/tools/action.py"

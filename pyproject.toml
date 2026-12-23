@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghostgreen"
+version = "1.0.0"
+description = "Find fixes your tests would let disappear. Replay real changes in disposable snapshots."
+authors = [{name = "Thegreatprabh"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["regression-testing", "developer-tools", "mutation-testing", "code-review"]
+
+[project.scripts]
+ghostgreen = "ghostgreen.cli:main"
+
+[project.urls]
+Source = "https://github.com/Thegreatprabh/ghostgreen"
+Issues = "https://github.com/Thegreatprabh/ghostgreen/issues"
+
+[tool.setuptools]
+package-dir = {"" = "skills/ghostgreen/scripts"}
+packages = ["ghostgreen"]
+
+[tool.setuptools.package-data]
+ghostgreen = ["*.mjs"]
